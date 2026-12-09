@@ -21,6 +21,7 @@ mod daemon_client;
 mod asset_resolver;
 mod debug_center;
 mod daemon_status_ui;
+mod services;
 const APP_ID: &str = "org.hp.OmenSpace";
 
 fn ensure_tray_running() {
@@ -377,6 +378,12 @@ fn render_ui(window: &adw::ApplicationWindow, initial_page: &str) {
     page_debug.set_margin_end(m);
     page_debug.set_margin_bottom(m);
 
+    let page_services = services::build_page(window);
+    page_services.set_margin_top(m);
+    page_services.set_margin_start(m);
+    page_services.set_margin_end(m);
+    page_services.set_margin_bottom(m);
+
     stack.add_named(&gen_box, Some("performance"));
     stack.add_named(&page_sleep_guard, Some("sleepguard"));
     stack.add_named(&page_undervolt, Some("undervolt"));
@@ -384,6 +391,7 @@ fn render_ui(window: &adw::ApplicationWindow, initial_page: &str) {
     stack.add_named(&mon_content, Some("monitoring"));
     stack.add_named(&page_rgb, Some("rgb"));
     stack.add_named(&page_app_profiles, Some("appprof"));
+    stack.add_named(&page_services, Some("services"));
     stack.add_named(&page_updater, Some("updater"));
     stack.add_named(&page_settings, Some("settings"));
     stack.add_named(&page_debug, Some("debug"));
@@ -412,6 +420,7 @@ fn render_ui(window: &adw::ApplicationWindow, initial_page: &str) {
         ("omen-monitor-symbolic", i18n::t("nav_monitoring"), "monitoring"),
         ("omen-lighting-symbolic", i18n::t("nav_lighting"), "rgb"),
         ("omen-profiles-symbolic", i18n::t("nav_app_profiles"), "appprof"),
+        ("network-server-symbolic", "Services & Backends", "services"),
         ("omen-updater-symbolic", i18n::t("nav_updater"), "updater"),
     ];
 
